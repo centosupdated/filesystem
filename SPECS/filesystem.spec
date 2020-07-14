@@ -1,7 +1,7 @@
 Summary: The basic directory layout for a Linux system
 Name: filesystem
 Version: 3.8
-Release: 4%{?dist}
+Release: 3%{?dist}
 License: Public Domain
 URL: https://pagure.io/filesystem
 Group: System Environment/Base
@@ -170,6 +170,7 @@ restorecon /var/lock 2>/dev/null >/dev/null || :
 restorecon -r /usr/lib/debug/ 2>/dev/null >/dev/null || :
 restorecon /sys 2>/dev/null >/dev/null || :
 restorecon /boot 2>/dev/null >/dev/null || :
+restorecon /proc 2>/dev/null >/dev/null || :
 restorecon /dev 2>/dev/null >/dev/null || :
 restorecon /media 2>/dev/null >/dev/null || :
 
@@ -300,9 +301,6 @@ restorecon /media 2>/dev/null >/dev/null || :
 /var/yp
 
 %changelog
-* Thu Apr 23 2020 Pavel Zhukov <pzhukov@redhat.com> - 3.8-4
-- Do not restore content of /proc (#1827087)
-
 * Wed Apr 22 2020 Pavel Zhukov <pavel@desktop.zhukoff.net> - 3.8-3
 - Add BPF directories (#1788999)
 
